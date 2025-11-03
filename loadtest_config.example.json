@@ -1,0 +1,47 @@
+{
+  "connection": {
+    "host": "your-clickhouse-host.cloud",
+    "port": 8443,
+    "username": "default",
+    "password": "your-password",
+    "database": "default",
+    "secure": true
+  },
+  "test_configurations": {
+    "light_load": {
+      "description": "Light load test with simple queries",
+      "query_ids": ["query11", "query12"],
+      "num_iterations": 5,
+      "num_threads": 1,
+      "delay_between_queries": 0.5
+    },
+    "medium_load": {
+      "description": "Medium load test with various query complexities",
+      "query_ids": ["query1", "query2", "query3", "query7", "query9", "query12"],
+      "num_iterations": 20,
+      "num_threads": 5,
+      "delay_between_queries": 0.1
+    },
+    "heavy_load": {
+      "description": "Heavy load test with all queries",
+      "query_ids": null,
+      "num_iterations": 100,
+      "num_threads": 20,
+      "delay_between_queries": 0.0
+    },
+    "complexity_low": {
+      "description": "Test only low complexity queries",
+      "complexity_filter": "low",
+      "num_iterations": 50,
+      "num_threads": 10,
+      "delay_between_queries": 0.0
+    },
+    "complexity_high": {
+      "description": "Test only high complexity queries",
+      "complexity_filter": "high",
+      "num_iterations": 10,
+      "num_threads": 3,
+      "delay_between_queries": 0.2
+    }
+  }
+}
